@@ -9,7 +9,6 @@ package test
 import spock.lang.Specification
 import spock.lang.Unroll
 
-
 class MathSpec extends Specification {
 
     def "maximum of two numbers"() {
@@ -19,18 +18,17 @@ class MathSpec extends Specification {
         Math.max(0, 0) == 0
     }
 
-
     def "maximum of two numbers_データテーブル"() {
         expect:
         Math.max(a, b) == c
 
         where:
-        a | b || c
-        1 | 3 || 3
+        a | b || c  //データ変数
+        1 | 3 || 3  //データ行
         7 | 4 || 4
         0 | 0 || 0
     }
-    
+
     def "maximum of two numbers_データパイプ"() {
         expect:
         Math.max(a, b) == c
@@ -40,8 +38,4 @@ class MathSpec extends Specification {
         b << [5, 0, 0]
         c << [5, 7, 0]
     }
-
-
 }
-
-
